@@ -1,6 +1,6 @@
 {
   "configVersion": 1,
-  "timestamp": 1798759613111,
+  "timestamp": 1798759722938,
   "index": "/index.csr.html",
   "assetGroups": [
     {
@@ -33,7 +33,7 @@
         "/images/logo-notaria-32.webp",
         "/images/notario.webp",
         "/index.csr.html",
-        "/main-2VFXQRD7.js",
+        "/main-PSXGT42L.js",
         "/manifest.webmanifest",
         "/styles-WS7UHWGG.css"
       ],
@@ -98,8 +98,8 @@
     "/images/compartir.jpg": "7fcc0961e738c3aae22784ea869a7bfb4da9d8bf",
     "/images/logo-notaria-32.webp": "ff1d02949e1eced8b12c3d110caeeec1c0542217",
     "/images/notario.webp": "28384bcdc47e32e80e929aab01ee88a73cc495ef",
-    "/index.csr.html": "95d63b3fe4fce7492eb3da8114898c0798c974d5",
-    "/main-2VFXQRD7.js": "430e36dfb3d1ca128f80b52ae3a9dd075d8e5e55",
+    "/index.csr.html": "fae4b7c4722f0284a968d14499f9f244aad8d569",
+    "/main-PSXGT42L.js": "cf91fafed6c8d2cc9f163009a12278ba9dca38e4",
     "/manifest.webmanifest": "7fc7cb810673cc773cd97ba8f17b7309693875d3",
     "/styles-WS7UHWGG.css": "fd80f73c79b8aeaf36582f032de2ff0ebbe0fc0c"
   },

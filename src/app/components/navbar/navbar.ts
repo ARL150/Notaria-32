@@ -1,5 +1,5 @@
 import { afterNextRender, afterRenderEffect, Component, DOCUMENT, DestroyRef, ElementRef, inject, signal, viewChild } from '@angular/core';
-import { RouterLink, RouterLinkActive } from '@angular/router';
+import { IsActiveMatchOptions, RouterLink, RouterLinkActive } from '@angular/router';
 import { Pwa } from '../../core/pwa';
 import { NOTARIA, whatsappUrl } from '../../data/notaria.data';
 import { AREAS } from '../../data/servicios.data';
@@ -32,7 +32,8 @@ export class Navbar {
     { ruta: '/contacto', texto: 'Contacto' },
     { ruta: '/ubicacion', texto: 'Ubicación' },
   ];
-  protected readonly todos = TRAMITES;
+  /** Inicio se marca solo en la portada, aunque la dirección traiga parámetros (?fbclid=…) */
+  protected readonly soloInicio: IsActiveMatchOptions = { paths: 'exact', queryParams: 'ignored', fragment: 'ignored', matrixParams: 'ignored' };
   protected readonly areas = AREAS.map((area) => ({
     id: area.id,
     nombre: area.categoria,
@@ -40,6 +41,8 @@ export class Navbar {
   }));
   /** Submenú de trámites en escritorio */
   protected readonly tramites = signal(false);
+  /** Áreas de servicio dentro del menú de celular */
+  protected readonly desplegado = signal(false);
   readonly abierto = signal(false);
 
   constructor() {
@@ -59,11 +62,13 @@ export class Navbar {
   }
 
   alternar(): void {
-    this.abierto.update((v) => !v);
+    if (this.abierto()) this.cerrar();
+    else this.abierto.set(true);
   }
 
   cerrar(): void {
     this.abierto.set(false);
+    this.desplegado.set(false);
   }
 
   protected alSalir(evento: FocusEvent): void {

@@ -14,7 +14,7 @@ export const serverRoutes: ServerRoute[] = [
     renderMode: RenderMode.Prerender,
     getPrerenderParams: async () => TRAMITES.map(({ slug }) => ({ slug })),
   },
-  ...['', 'home', 'servicios', 'nosotros', 'preguntas', 'blog', 'contacto', 'ubicacion'].map(
+  ...['', 'home', 'servicios', 'nosotros', 'preguntas', 'blog', 'contacto', 'ubicacion', 'privacidad'].map(
     (path): ServerRoute => ({ path, renderMode: RenderMode.Prerender }),
   ),
   { path: '**', renderMode: RenderMode.Client },

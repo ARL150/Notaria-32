@@ -1,3 +1,4 @@
+import { RouterLink } from '@angular/router';
 import { Component, computed, input, signal } from '@angular/core';
 import { NOTARIA } from '../../data/notaria.data';
 import { Tinta } from '../../core/tinta';
@@ -12,7 +13,7 @@ import { Ubicacion } from '../ubicacion/ubicacion';
 
 @Component({
   selector: 'app-contacto-redes',
-  imports: [Opiniones, Cabecera, Horarios, Icono, Pagos, Pliegos, Tinta, Ubicacion],
+  imports: [RouterLink, Opiniones, Cabecera, Horarios, Icono, Pagos, Pliegos, Tinta, Ubicacion],
   templateUrl: './contacto-redes.html',
   styleUrl: './contacto-redes.css',
 })

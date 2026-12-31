@@ -39,6 +39,7 @@
           <button type="submit" class="boton"><app-icono nombre="whatsapp" /> Enviar por WhatsApp</button>
           <small>WhatsApp <strong>{{ notaria.whatsapp }}</strong></small>
         </div>
+        <p class="aviso">Usamos estos datos solo para atender tu consulta. <a routerLink="/privacidad">Aviso de privacidad</a></p>
       </form>
 
       <a appTinta class="medio medio--llamar" [href]="notaria.telefonoUrl">

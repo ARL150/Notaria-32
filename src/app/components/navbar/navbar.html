@@ -31,7 +31,7 @@
               </li>
             } @else {
               <li>
-                <a [routerLink]="enlace.ruta" routerLinkActive="activo" [routerLinkActiveOptions]="{ exact: enlace.ruta === '/' }" ariaCurrentWhenActive="page"><span [attr.data-texto]="enlace.texto">{{ enlace.texto }}</span></a>
+                <a [routerLink]="enlace.ruta" routerLinkActive="activo" [routerLinkActiveOptions]="enlace.ruta === '/' ? soloInicio : { exact: false }" ariaCurrentWhenActive="page"><span [attr.data-texto]="enlace.texto">{{ enlace.texto }}</span></a>
               </li>
             }
           }
@@ -40,7 +40,6 @@
 
       <a class="boton boton--barra" [href]="whatsapp" target="_blank" rel="noopener noreferrer">Escríbenos</a>
 
-      <button type="button" class="ajustes" popovertarget="panel-accesibilidad" aria-label="Opciones de accesibilidad"><app-icono nombre="accesibilidad" /></button>
       <button #boton type="button" class="alternar" (click)="alternar()" aria-controls="menu"
         [attr.aria-expanded]="abierto()" [attr.aria-label]="abierto() ? 'Cerrar menú' : 'Abrir menú'">
         <span></span><span></span>
@@ -57,20 +56,26 @@
         <ul>
           @for (enlace of enlaces; track enlace.ruta) {
             <li [style.--i]="$index">
-              <a [routerLink]="enlace.ruta" routerLinkActive="activo" [routerLinkActiveOptions]="{ exact: enlace.ruta === '/' }" ariaCurrentWhenActive="page" (click)="cerrar()">
-                <span>{{ enlace.texto }}</span> <app-icono nombre="flecha" />
+              <a [routerLink]="enlace.ruta" routerLinkActive="activo" [routerLinkActiveOptions]="enlace.ruta === '/' ? soloInicio : { exact: false }" ariaCurrentWhenActive="page" (click)="cerrar()">
+                <span>{{ enlace.texto }}</span>
+                @if (enlace.ruta !== '/servicios') { <app-icono nombre="flecha" /> }
               </a>
+              @if (enlace.ruta === '/servicios') {
+                <button type="button" class="mas" aria-label="Ver áreas de servicio" aria-controls="menu-areas" [attr.aria-expanded]="desplegado()" (click)="desplegado.set(!desplegado())"><app-icono nombre="abajo" /></button>
+                <div id="menu-areas" class="areas" [class.areas--abiertas]="desplegado()">
+                  <div>
+                    @for (area of areas; track area.id) {
+                      <a routerLink="/servicios" [fragment]="area.id" (click)="cerrar()"><app-dibujo [nombre]="area.id" /> {{ area.nombre }}</a>
+                    }
+                  </div>
+                </div>
+              }
             </li>
           }
         </ul>
       </nav>
 
       <div class="menu-pie" [style.--i]="enlaces.length">
-        <div class="buscados" role="group" aria-label="Trámites">
-          @for (t of todos; track t.slug) {
-            <a [routerLink]="['/servicios', t.slug]" (click)="cerrar()">{{ t.nombre }}</a>
-          }
-        </div>
         <app-horarios compacto />
         <div class="accesos">
           <a [href]="whatsapp" target="_blank" rel="noopener noreferrer"><app-icono nombre="whatsapp" /> WhatsApp</a>

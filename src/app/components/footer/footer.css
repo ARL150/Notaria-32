@@ -33,3 +33,6 @@ li a:hover, .softnext:hover, .subir:hover { color: #fff; }
 @media (max-width: 64rem) { .columnas { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 36rem) { footer { padding-bottom: 8rem; } }
 @media (max-width: 34rem) { .columnas { grid-template-columns: 1fr; gap: 2.25rem; } .explora ul { columns: 2; } }
+
+.ajustes { display: none; }
+@media (max-width: 36rem) { .ajustes { display: inline-flex; align-items: center; gap: 0.625rem; min-height: 3rem; margin-top: 2rem; padding: 0 1.25rem; border: 1px solid rgba(255, 255, 255, 0.4); border-radius: 999px; background: none; color: #fff; font-weight: 600; cursor: pointer; } .ajustes app-icono { font-size: 1.5rem; } }

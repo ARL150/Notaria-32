@@ -100,6 +100,12 @@ export const routes: Routes = [
     data: { pagina: true, descripcion: 'Cómo llegar a la Notaría 32: Plaza Kristal, Av. Adolfo López Mateos Ote. 1001, Aguascalientes.' },
   },
   {
+    path: 'privacidad',
+    title: 'Aviso de privacidad',
+    data: { descripcion: 'Aviso de privacidad de la Notaría 32 de Aguascalientes: qué datos trata, para qué y cómo ejercer tus derechos ARCO.' },
+    loadComponent: () => import('./components/privacidad/privacidad').then((m) => m.Privacidad),
+  },
+  {
     path: '**',
     title: 'Página no encontrada',
     loadComponent: () => import('./components/no-encontrada/no-encontrada').then((m) => m.NoEncontrada),

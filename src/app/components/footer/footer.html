@@ -38,7 +38,7 @@
           <li><a routerLink="/preguntas">Preguntas frecuentes</a></li>
           <li><a routerLink="/blog">Blog</a></li>
           <li><a routerLink="/contacto">Contacto</a></li>
-          <li><a href="https://www.gob.mx/cms/uploads/attachment/file/308445/Aviso_Privacidad_Notarios.pdf" target="_blank" rel="noopener noreferrer">Privacidad</a></li>
+          <li><a routerLink="/privacidad">Aviso de privacidad</a></li>
         </ul>
       </nav>
 
@@ -63,6 +63,9 @@
         }
       </div>
     }
+
+    <!-- En celular no hay botón flotante: las opciones se abren desde aquí -->
+    <button type="button" class="ajustes" popovertarget="panel-accesibilidad"><app-icono nombre="accesibilidad" /> Opciones de accesibilidad</button>
 
     <div class="cierre">
       <p>© 2027 Notaría 32 | Edición 2027</p>

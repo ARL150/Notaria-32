@@ -73,3 +73,8 @@ blockquote path + path { animation-delay: 0.7s; }
   .red app-icono { font-size: 2.75rem !important; margin: 0; }
   .medio .correo { font-size: clamp(1rem, 4.6vw, 1.25rem); }
 }
+
+.aviso { margin-top: 1.25rem; color: var(--texto-2); font-size: 0.875rem; }
+.aviso a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+/* El correo siempre en un solo renglón */
+@media (max-width: 36rem) { .medio[href^='mailto'] strong { font-size: clamp(0.75rem, 3.7vw, 1.125rem); letter-spacing: -0.03em; } }

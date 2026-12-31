@@ -1,0 +1,29 @@
+section { overflow: clip; background: var(--celeste); }
+.recorrido { --duracion: 4.2s; margin-top: clamp(2.5rem, 5vw, 4rem); }
+.rubrica { display: block; width: 100%; height: auto; overflow: visible; }
+.tinta { fill: none; stroke: var(--acento); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; }
+.pluma { offset-rotate: 0deg; offset-distance: 100%; }
+.mano { fill: var(--marino); transform: rotate(32deg) scale(0.8); }
+.mano circle { fill: var(--celeste); }
+
+ol { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.75rem; margin-top: 1.5rem; }
+li span { display: block; color: var(--acento); font-size: clamp(3rem, 5vw, 4.25rem); font-weight: 700; line-height: 1; letter-spacing: -0.06em; }
+h3 { margin-top: 0.5rem; color: var(--acento-fuerte); font-size: 1.25rem; font-weight: 700; letter-spacing: -0.025em; }
+li p { margin-top: 0.375rem; color: var(--texto-2); }
+
+/* Tinta y pluma comparten ruta y ritmo; cada paso aparece cuando la pluma pasa por él */
+.espera .tinta { stroke-dashoffset: 1; }
+.espera .pluma { offset-distance: 0%; }
+.espera li { opacity: 0; }
+.visto .tinta { animation: rubricar var(--duracion) 0.2s cubic-bezier(0.45, 0.05, 0.4, 1) backwards; }
+.visto .pluma { animation: seguir var(--duracion) 0.2s cubic-bezier(0.45, 0.05, 0.4, 1) backwards; }
+.visto li { animation: aparecer 0.7s calc(0.5s + var(--i) * 0.42s) var(--curva) backwards; }
+
+@media (max-width: 60rem) {
+  .tinta { stroke-width: 9; }
+  .mano { transform: rotate(32deg) scale(1.15); }
+  ol { grid-template-columns: 1fr; gap: 0; margin-top: 1.5rem; }
+  li { display: grid; grid-template-columns: 4rem 1fr; column-gap: 0.75rem; padding-block: 1.125rem; border-top: 1px solid var(--linea-acento); }
+  li span { grid-row: 1 / 3; }
+  h3 { margin-top: 0; }
+}

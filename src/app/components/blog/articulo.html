@@ -1,0 +1,17 @@
+<article class="seccion">
+  <div class="contenedor">
+    <a class="volver" routerLink="/blog"><app-icono nombre="regresar" /> Volver al blog</a>
+    @if (articulo(); as a) {
+      <h1 class="titulo">{{ a.titulo }}</h1>
+      <p class="resumen">{{ a.resumen }}</p>
+      <p class="cuerpo">{{ a.contenido }}</p>
+      <a class="boton" [href]="whatsapp()" target="_blank" rel="noopener noreferrer">
+        <app-icono nombre="whatsapp" /> Resolver una duda
+      </a>
+      <a class="enlace relacionado" [routerLink]="['/servicios', tramite().slug]">Conoce el trámite: {{ tramite().nombre }} <app-icono nombre="flecha" /></a>
+    } @else {
+      <h1 class="titulo">No encontramos este artículo</h1>
+      <p class="cuerpo">Es posible que el enlace haya cambiado. En el blog están todos los artículos.</p>
+    }
+  </div>
+</article>

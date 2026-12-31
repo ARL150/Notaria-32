@@ -1,32 +1,66 @@
-<section class="sobre-nosotros">
-  <div class="container">
-    <h2 class="titulo-principal">Notario Titular</h2>
+<section class="oscuro">
+  <app-pliegos />
+  <div class="contenedor">
+    <div class="retrato">
+      <div class="foto">
+        <div class="marco">
+          <img src="images/notario.webp" alt="Mtra. Graciela González del Villar firmando documentos" width="900" height="974" loading="lazy" />
+        </div>
+        <svg class="rueda" viewBox="0 0 200 200" aria-hidden="true">
+          <circle cx="100" cy="100" r="100" />
+          <g>
+            <path id="aro" d="M100 100 m-74 0 a74 74 0 1 1 148 0 a74 74 0 1 1 -148 0" />
+            <text><textPath href="#aro" textLength="455">Notaría Pública 32 · Aguascalientes ·</textPath></text>
+          </g>
+          <g transform="translate(88 140) rotate(24) scale(0.62)">
+            <path d="M0 0 L-21 -48 Q-24 -66 -14 -92 L14 -92 Q24 -66 21 -48 Z" /><path d="M-17 -98 L17 -98 L23 -128 L-23 -128 Z" />
+          </g>
+        </svg>
+      </div>
 
-    <div class="content">
-      <div class="texto">
-        <h3>Mtra. Graciela González del Villar</h3>
-        <p>
-          Notaria con más de 15 años de experiencia brindando asesoría confiable y profesional en trámites notariales.
-          Nuestro compromiso es tu tranquilidad y confianza.
-        </p>
-
-        <div class="cedulas">
-          <div class="cedula">
-            <h4>Licenciatura</h4>
-            <p><strong>Número de Cédula:</strong> 3540834</p>
-          </div>
-          <div class="cedula">
-            <h4>Maestría</h4>
-            <p><strong>Número de Cédula:</strong> 14452213</p>
-          </div>
+      <div class="ficha">
+        <p class="cargo">Notario Titular</p>
+        <h2 appAlVer aria-label="Mtra. Graciela González del Villar">
+          <span class="grado" aria-hidden="true"><i>Mtra.</i></span>
+          <span aria-hidden="true"><i>Graciela</i></span>
+          <span aria-hidden="true"><i>González</i></span>
+          <span aria-hidden="true"><i>del Villar</i></span>
+        </h2>
+        <div class="trayectoria">
+          <p class="anios" appAlVer aria-hidden="true">+<b></b></p>
+          <p>
+            Notaria con más de 15 años de experiencia brindando asesoría confiable y profesional en trámites notariales.
+            Nuestro compromiso es tu tranquilidad y confianza.
+          </p>
         </div>
       </div>
-
-      <div class="imagen">
-        <img
-          src="./images/notario.png"
-          alt="Lic. Graciela González del Villar" />
-      </div>
     </div>
+
+    <div class="cedulas">
+      @for (c of cedulas; track c.numero) {
+        <button type="button" appTinta (click)="copiar(c.numero)">
+          <span>{{ c.grado }}</span>
+          <span class="solo-lectores">, </span>
+          <small>Número de Cédula</small>
+          <strong>{{ c.numero }}</strong>
+          <em aria-live="polite">{{ copiada() === c.numero ? 'Copiado' : 'Copiar número' }}</em>
+        </button>
+      }
+      <a appTinta [href]="notaria.cedulasUrl" target="_blank" rel="noopener noreferrer">
+        <span>Compruébalo tú</span>
+        <small>Consultar cédulas en el registro de la SEP</small>
+        <app-icono nombre="flecha" />
+      </a>
+    </div>
+
+    <h3 class="aparece">Qué hace la notaria en tu trámite</h3>
+    <ul>
+      @for (l of labor; track l.titulo) {
+        <li class="aparece" appTinta>
+          <app-dibujo [nombre]="l.dibujo" />
+          <div><strong>{{ l.titulo }}</strong> {{ l.texto }}</div>
+        </li>
+      }
+    </ul>
   </div>
 </section>

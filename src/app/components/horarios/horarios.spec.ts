@@ -1,4 +1,6 @@
+import { provideZonelessChangeDetection } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 
 import { Horarios } from './horarios';
 
@@ -8,7 +10,8 @@ describe('Horarios', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Horarios]
+      imports: [Horarios],
+      providers: [provideZonelessChangeDetection(), provideRouter([])],
     })
     .compileComponents();
 

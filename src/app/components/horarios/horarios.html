@@ -1,14 +1,29 @@
-<section class="horario">
-  <div class="container-horario">
-    <h2 class="titulo-horario">
-      <i class='bx bx-time'></i> Horario de Atención
-    </h2>
-    <ul class="lista-horario">
-      <li><span class="dia">Lunes a Viernes</span> <span class="hora">9 a.m.–2:30 p.m., 5–8 p.m.</span></li>
-      <li><span class="dia">Sábado</span> <span class="hora">9 a.m.–2 p.m.</span></li>
-      <li class="cerrado"><span class="dia">Domingo</span> <span class="hora">Cerrado</span></li>
-    </ul>
-  </div>
-  <br><br>
-  <hr class="linea-separacion" />
-</section>
+<p class="estado" [class.estado--abierto]="estado()?.abierto">
+  @if (estado(); as e) {
+    {{ e.abierto ? 'En horario de atención' : 'Cerrado por ahora' }}
+    <span>{{ e.detalle }}</span>
+  } @else {
+    Atención de lunes a sábado
+    <span>Consulta el horario</span>
+  }
+</p>
+@if (!compacto()) {
+  <ol aria-hidden="true">
+    @for (d of semana; track $index) {
+      <li [class.cerrado]="d.cerrado" [class.hoy]="dia() === $index">{{ d.letra }}</li>
+    }
+  </ol>
+  <dl>
+    @for (fila of horario; track fila.dias) {
+      <div [class.hoy]="hoy() === $index">
+        <dt>{{ fila.dias }}</dt>
+        <dd>
+          @for (hora of fila.horas; track hora) {
+            <span>{{ hora }}</span>
+          }
+        </dd>
+      </div>
+    }
+  </dl>
+  <p class="nota">Horario regular. En días festivos, confirma por teléfono.</p>
+}

@@ -2,11 +2,7 @@ import { Component } from '@angular/core';
 
 @Component({
   selector: 'app-pagos',
-  imports: [],  
-  standalone: true,
   templateUrl: './pagos.html',
-  styleUrl: './pagos.css'
+  styleUrl: './pagos.css',
 })
-export class Pagos {
-
-}
+export class Pagos {}

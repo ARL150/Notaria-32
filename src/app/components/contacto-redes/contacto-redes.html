@@ -1,31 +1,71 @@
-<section class="contacto-redes">
-  <h2><i class='bx bx-message-rounded-dots'></i> Contáctanos</h2>
+@if (pagina()) {
+  <app-cabecera titulo="Contáctanos" texto="Cuéntanos qué trámite necesitas y te decimos por dónde empezar." />
+}
+<section class="seccion seccion--alterna">
+  <div class="contenedor">
+    @if (!pagina()) {
+      <h2 class="titulo">Contáctanos</h2>
+    }
 
-  <div class="info-contacto">
-    <p>
-      <i class='bx bx-phone'></i> Teléfono:
-      <a [href]="getTelefonoLink()">{{ telefonoFijo }}</a>
-    </p>
+    <div class="rejilla">
+      <!-- El formulario abre WhatsApp con el mensaje escrito: aquí no se guarda ni se envía nada -->
+      <form class="mensaje oscuro" [action]="notaria.whatsappBase" method="get" target="_blank">
+        <app-pliegos />
+        <h3>Escríbele a la notaría</h3>
+        <p>Llena tus datos y te dejamos listo el mensaje de WhatsApp.</p>
+        <div class="campos">
+          <label>Tu nombre
+            <input #nombre type="text" required maxlength="80" pattern=".*\S.*" title="Escribe tu nombre" autocomplete="name" (input)="nombreEscrito.set(nombre.value)" />
+          </label>
+          <label>Trámite
+            <select #tramite (change)="tema.set(tramite.value)">
+              <option value="">Aún no sé cuál</option>
+              @for (t of tramites; track t.slug) {
+                <option>{{ t.nombre }}</option>
+              }
+            </select>
+          </label>
+          <label class="ancho">Tu mensaje (opcional)
+            <textarea #mensaje rows="3" maxlength="500" (input)="detalle.set(mensaje.value)"></textarea>
+          </label>
+        </div>
+        <div class="charla">
+          @for (clave of [tema()]; track clave) {
+            <blockquote>{{ texto() }} <svg viewBox="0 0 28 14" aria-hidden="true"><path pathLength="1" d="M2 8 L7 12 L16 2" /><path pathLength="1" d="M12 10 L14 12 L24 2" /></svg></blockquote>
+          }
+        </div>
+        <input type="hidden" name="text" [value]="texto()" />
+        <div class="envio">
+          <button type="submit" class="boton"><app-icono nombre="whatsapp" /> Enviar por WhatsApp</button>
+          <small>WhatsApp <strong>{{ notaria.whatsapp }}</strong></small>
+        </div>
+      </form>
 
-    <p>
-      <i class='bx bxl-whatsapp'></i> WhatsApp:
-      <a [href]="getWhatsappLink()" target="_blank" rel="noopener noreferrer">
-        {{ whatsapp }}
+      <a appTinta class="medio medio--llamar" [href]="notaria.telefonoUrl">
+        <span class="ondas"><app-icono class="suena" nombre="telefono" /></span>
+        <span>Llámanos <strong>{{ notaria.telefono }}</strong></span>
       </a>
-    </p>
+      <a appTinta class="medio" [href]="'mailto:' + notaria.correo">
+        <app-icono nombre="correo" /><span>Correo <strong class="correo">{{ notaria.correo }}</strong></span>
+      </a>
 
-    <p>
-      <i class='bx bx-envelope'></i> Correo:
-      <a [href]="'mailto:' + correo">{{ correo }}</a>
-    </p>
-  </div>
-
-  <div class="redes-sociales">
-    <a [href]="facebookUrl" target="_blank" rel="noopener noreferrer" aria-label="Facebook Notaría 32">
-      <i class='bx bxl-facebook-square'></i>
-    </a>
-    <a [href]="instagramUrl" target="_blank" rel="noopener noreferrer" aria-label="Instagram Notaría 32">
-      <i class='bx bxl-instagram'></i>
-    </a>
+      <div class="atencion aparece">
+        <h3>Horario de atención</h3>
+        <app-horarios />
+      </div>
+      <div class="extra aparece">
+        <app-pagos />
+      </div>
+      <a appTinta class="medio red" [href]="notaria.facebookUrl" target="_blank" rel="noopener noreferrer">
+        <app-icono nombre="facebook" /><span>Facebook <strong>Notaria32Ags</strong></span>
+      </a>
+      <a appTinta class="medio red" [href]="notaria.instagramUrl" target="_blank" rel="noopener noreferrer">
+        <app-icono nombre="instagram" /><span>Instagram <strong>&#64;notaria32ags</strong></span>
+      </a>
+    </div>
   </div>
 </section>
+@if (pagina()) {
+  <app-ubicacion />
+  <app-opiniones />
+}

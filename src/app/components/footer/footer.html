@@ -1,62 +1,92 @@
-<div style="height: 4px; background-color: #001f3f; width: 100%;"></div>
-<footer class="custom-footer text-white pt-5 pb-4">
-  <div class="container text-md-left">
-    <div class="row">
-      <!-- Marca -->
-      <div class="col-md-3 col-lg-3 col-xl-3 mx-auto mt-3">
-        <h5 class="footer-title">Notaría 32</h5>
-        <p class="footer-desc">Servicios notariales confiables, profesionales y a tu alcance. 2025.</p>
-      </div>
-
-      <!-- Explora -->
-      <div class="col-md-2 col-lg-2 col-xl-2 mx-auto mt-3">
-        <h5 class="footer-title">Explora</h5>
-        <ul class="list-unstyled">
-          <li><a [routerLink]="['/home']" routerLinkActive="active">Inicio</a></li>
-          <li><a [routerLink]="['/servicios']" routerLinkActive="active">Servicios</a></li>
-          <li><a [routerLink]="['/nosotros']" routerLinkActive="active">Nosotros</a></li>
-          <li><a [routerLink]="['/contacto']" routerLinkActive="active">Contacto</a></li>
-          <li><a [routerLink]="['/blog']" routerLinkActive="active">Blog</a></li>
-        </ul>
-      </div>
-
-      <!-- Ayuda -->
-      <div class="col-md-2 col-lg-2 col-xl-2 mx-auto mt-3">
-        <h5 class="footer-title">Ayuda</h5>
-        <ul class="list-unstyled">
-          <li><a href="#">Preguntas frecuentes</a></li>
-          <li><a
-              href="https://www.gob.mx/cms/uploads/attachment/file/308445/Aviso_Privacidad_Notarios.pdf">Privacidad</a>
-          </li>
-        </ul>
-      </div>
-
-      <!-- Contacto -->
-      <div class="col-md-4 col-lg-3 col-xl-3 mx-auto mt-3">
-        <h5 class="footer-title">Contacto</h5>
-        <p><i class="fas fa-home"></i> {{ direccion }}</p>
-        <p><i class="fas fa-phone"></i> Tel: {{ telefonoFijo }}</p>
-        <p><i class="fab fa-whatsapp"></i> WhatsApp: {{ whatsapp }}</p>
-        <p><i class="fas fa-envelope"></i> {{ correo }}</p>
+<footer class="oscuro">
+  <app-pliegos />
+  <div class="contenedor">
+    <div class="llamada">
+      <h2>Empecemos tu trámite</h2>
+      <div class="acciones">
+        <a class="boton" [href]="whatsapp" target="_blank" rel="noopener noreferrer"><app-icono nombre="whatsapp" /> Escríbenos</a>
+        <a class="boton boton--contorno" [href]="notaria.telefonoUrl"><app-icono nombre="telefono" /> {{ notaria.telefono }}</a>
       </div>
     </div>
 
-    <hr class="mb-4">
+    <div class="columnas">
+      <div class="marca">
+        <img src="images/logo-notaria-32.webp" alt="Notaría Pública 32" width="480" height="171" loading="lazy" />
+        <p>Servicios notariales confiables, profesionales y a tu alcance.</p>
+        <app-horarios compacto />
+        <div class="redes">
+          <a [href]="notaria.facebookUrl" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><app-icono nombre="facebook" /></a>
+          <a [href]="notaria.instagramUrl" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><app-icono nombre="instagram" /></a>
+        </div>
+        <a class="enlace" [href]="notaria.opinionesUrl" target="_blank" rel="noopener noreferrer">Déjanos tu opinión en Google <app-icono nombre="flecha" /></a>
+      </div>
 
-    <!-- Redes Sociales -->
-    <div class="row mb-3">
-      <div class="col text-center social-icons">
-        <a class="btn btn-social" href="{{ facebookUrl }}" target="_blank"><i class="fab fa-facebook-f"></i></a>
-        <a class="btn btn-social" href="{{ instagramUrl }}" target="_blank"><i class="fab fa-instagram"></i></a>
+      <nav aria-label="Servicios">
+        <h3>Servicios</h3>
+        <ul>
+          @for (t of tramites; track t.slug) {
+            <li><a [routerLink]="['/servicios', t.slug]">{{ t.nombre }}</a></li>
+          }
+        </ul>
+      </nav>
+
+      <nav class="explora" aria-label="Pie de página">
+        <h3>Explora</h3>
+        <ul>
+          <li><a routerLink="/">Inicio</a></li>
+          <li><a routerLink="/nosotros">Nosotros</a></li>
+          <li><a routerLink="/preguntas">Preguntas frecuentes</a></li>
+          <li><a routerLink="/blog">Blog</a></li>
+          <li><a routerLink="/contacto">Contacto</a></li>
+          <li><a href="https://www.gob.mx/cms/uploads/attachment/file/308445/Aviso_Privacidad_Notarios.pdf" target="_blank" rel="noopener noreferrer">Privacidad</a></li>
+        </ul>
+      </nav>
+
+      <div>
+        <h3>Visítanos</h3>
+        <ul>
+          <li class="direccion"><a routerLink="/ubicacion">{{ notaria.direccion }}</a></li>
+          <li><a [href]="whatsapp" target="_blank" rel="noopener noreferrer">WhatsApp {{ notaria.whatsapp }}</a></li>
+          <li><a [href]="'mailto:' + notaria.correo">{{ notaria.correo }}</a></li>
+        </ul>
       </div>
     </div>
 
-    <!-- Derechos reservados -->
-    <div class="row">
-      <div class="col text-center">
-        <p>© 2025 <strong>NOTARÍA 32</strong> | Todos los derechos reservados.</p>
+    @if (pwa.instalable() || pwa.pasosIphone()) {
+      <div class="instalar">
+        <p><strong>Lleva la Notaría 32 en tu celular</strong>
+          @if (pwa.instalable()) { Ten a la mano el horario, los servicios y el contacto. }
+          @else { En Safari, toca Compartir y luego «Agregar a inicio». }
+        </p>
+        @if (pwa.instalable()) {
+          <button type="button" class="boton" (click)="pwa.instalar()"><app-icono nombre="descargar" /> Instalar app</button>
+        }
       </div>
+    }
+
+    <div class="cierre">
+      <p>© 2027 Notaría 32 | Edición 2027</p>
+      <a class="softnext" href="https://www.softnext.tech/" target="_blank" rel="noopener">
+        <!-- Isotipo oficial de Softnext (SoftnextMark) -->
+        <svg viewBox="330 190 595 865" aria-hidden="true">
+          <defs>
+            <linearGradient id="sn-top" x1="350" y1="600" x2="901" y2="230" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#1557ff" /><stop offset="0.45" stop-color="#1a86ff" /><stop offset="0.78" stop-color="#5aa9ff" /><stop offset="1" stop-color="#e0c9f5" />
+            </linearGradient>
+            <linearGradient id="sn-mid" x1="400" y1="640" x2="725" y2="640" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#1638d8" /><stop offset="1" stop-color="#0a0b52" />
+            </linearGradient>
+            <linearGradient id="sn-bot" x1="364" y1="960" x2="902" y2="680" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#25b8ff" /><stop offset="0.45" stop-color="#2a35ff" /><stop offset="0.75" stop-color="#5a2cff" /><stop offset="1" stop-color="#a63dff" />
+            </linearGradient>
+          </defs>
+          <path d="M366 652 L655 517 L725 550 V680 Q725 691 712 697 L580 754 Z" fill="url(#sn-mid)" />
+          <path d="M350 525 Q350 471 415 440 L878 213 Q901 204 901 228 V365 Q901 399 865 418 L366 652 Q350 645 350 625 Z" fill="url(#sn-top)" />
+          <path d="M725 550 L878 620 Q902 632 902 660 V745 Q902 790 850 815 L382 1029 Q364 1036 364 1016 V868 Q364 852 385 842 L712 697 Q725 691 725 680 Z" fill="url(#sn-bot)" />
+        </svg>
+        <span>Desarrollado por <strong>Softnext</strong> © 2027</span>
+      </a>
+      <button type="button" class="subir" (click)="subir()">Volver arriba <app-icono nombre="arriba" /></button>
     </div>
   </div>
 </footer>
-<div style="height: 4px; background-color: #001f3f; width: 100%;"></div>

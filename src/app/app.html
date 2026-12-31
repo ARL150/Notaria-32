@@ -1,4 +1,10 @@
-<app-navbar></app-navbar>
-<router-outlet></router-outlet>
-<app-footer></app-footer>
-<app-whatsapp-button></app-whatsapp-button>
+<a class="saltar" href="#contenido" (click)="saltar($event, contenido)">Saltar al contenido</a>
+<app-navbar />
+<main id="contenido" tabindex="-1" #contenido>
+  <router-outlet />
+</main>
+<app-footer />
+<app-aviso-app />
+<app-accesibilidad />
+<app-whatsapp-button />
+<app-asistente />

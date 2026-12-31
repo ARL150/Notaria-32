@@ -1,0 +1,77 @@
+@if (tramite(); as t) {
+  <section class="cabecera oscuro">
+    <app-pliegos />
+    <div class="contenedor">
+      <nav class="migas" aria-label="Ruta de navegación">
+        <a routerLink="/">Inicio</a> <span aria-hidden="true">/</span>
+        <a routerLink="/servicios" [fragment]="t.area">Servicios</a> <span aria-hidden="true">/</span>
+        <span aria-current="page">{{ t.nombre }}</span>
+      </nav>
+      <div class="frente">
+        <div>
+          <h1>{{ t.nombre }} en Aguascalientes</h1>
+          <a class="boton" [href]="whatsapp()" target="_blank" rel="noopener noreferrer">
+            <app-icono nombre="whatsapp" /> Preguntar por este trámite
+          </a>
+        </div>
+        <app-dibujo [nombre]="t.area" />
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion">
+    <div class="contenedor cuerpo">
+      <div class="texto">
+        @for (parrafo of t.intro; track parrafo) {
+          <p>{{ parrafo }}</p>
+        }
+        <h2>Para qué te sirve</h2>
+        <ul>
+          @for (uso of t.sirve; track uso) {
+            <li>{{ uso }}</li>
+          }
+        </ul>
+      </div>
+      <aside>
+        <h2>Qué conviene tener a la mano</h2>
+        <ul>
+          @for (documento of t.documentos; track documento) {
+            <li>{{ documento }}</li>
+          }
+        </ul>
+        <p>La lista puede variar según el caso. Confírmala con nosotros antes de venir.</p>
+      </aside>
+    </div>
+  </section>
+
+  <app-proceso />
+
+  <section class="seccion">
+    <div class="contenedor">
+      <h2 class="titulo">Dudas sobre {{ t.nombre.toLowerCase() }}</h2>
+      <div class="dudas">
+        @for (p of t.preguntas; track p.pregunta) {
+          <div class="aparece"><h3>{{ p.pregunta }}</h3><p>{{ p.respuesta }}</p></div>
+        }
+      </div>
+      <a class="enlace" routerLink="/preguntas">Ver todas las preguntas <app-icono nombre="flecha" /></a>
+
+      <nav class="otros" aria-labelledby="otros-tramites">
+        <h2 id="otros-tramites">Otros trámites</h2>
+        <div>
+          @for (o of otros(); track o.slug) {
+            <a [routerLink]="['/servicios', o.slug]">{{ o.nombre }}</a>
+          }
+        </div>
+      </nav>
+    </div>
+  </section>
+} @else {
+  <section class="seccion sin-portada">
+    <div class="contenedor">
+      <h1 class="titulo">No encontramos este trámite</h1>
+      <p class="entrada">Es posible que el enlace haya cambiado. En servicios están todos.</p>
+      <a class="boton volver" routerLink="/servicios">Ver servicios</a>
+    </div>
+  </section>
+}

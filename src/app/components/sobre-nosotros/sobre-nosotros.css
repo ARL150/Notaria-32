@@ -1,58 +1,15 @@
-.sobre-nosotros-card {
-  max-width: 700px;
-  margin: 3rem auto;
-  background: linear-gradient(135deg, #e6f0ff, #f9fbfe);
-  padding: 3.5rem 2.5rem;
-  border-radius: 20px;
-  box-shadow: 0 12px 25px rgba(0, 31, 63, 0.1);
-  font-family: 'Poppins', sans-serif;
-  color: #001f3f;
-  text-align: center;
-  position: relative;
-  overflow: hidden;
-}
+.historia { display: grid; grid-template-columns: 1.4fr 1fr; gap: 2rem clamp(2.5rem, 6vw, 5.5rem); }
+.grande { color: var(--acento-fuerte); font-size: clamp(1.5rem, 3.2vw, 2.375rem); font-weight: 600; line-height: 1.32; letter-spacing: -0.035em; text-wrap: pretty; }
+.historia div { display: grid; gap: 1.25rem; align-content: start; color: var(--texto-2); font-size: 1.0625rem; }
+.titulo { margin-top: clamp(4.5rem, 10vw, 8rem); }
 
-/* Decoración sutil en background (líneas diagonales) */
-.sobre-nosotros-card::before {
-  content: "";
-  position: absolute;
-  top: -40%;
-  left: -40%;
-  width: 200%;
-  height: 200%;
-  background: repeating-linear-gradient(
-    45deg,
-    rgba(0, 31, 63, 0.03),
-    rgba(0, 31, 63, 0.03) 10px,
-    transparent 10px,
-    transparent 20px
-  );
-  pointer-events: none;
-  z-index: 0;
-  border-radius: 20px;
-}
-
-.sobre-nosotros-card > * {
-  position: relative;
-  z-index: 1;
-}
-
-.sobre-nosotros-card h2 {
-  font-size: 2.8rem;
-  margin-bottom: 1.2rem;
-  font-weight: 800;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  color: #002855;
-  text-shadow: 1px 1px 2px rgba(0, 31, 63, 0.15);
-}
-
-.sobre-nosotros-card p {
-  font-size: 1.25rem;
-  line-height: 1.8;
-  max-width: 520px;
-  margin: 0 auto;
-  color: #3a4b63;
-  font-weight: 400;
-  font-style: normal;
-}
+/* Cada valor se lee en grande y se entinta solo, al aparecer */
+.valores { margin-top: clamp(1.5rem, 3vw, 2.5rem); border-bottom: 1px solid var(--linea); }
+.valores li { display: grid; grid-template-columns: 1.4fr 1fr; align-items: center; gap: 0.75rem clamp(2.5rem, 6vw, 5.5rem); padding-block: clamp(1.75rem, 3.5vw, 2.75rem); border-top: 1px solid var(--linea); }
+.valores h3 { width: fit-content; color: var(--acento); font-size: clamp(2.5rem, 8vw, 6rem); font-weight: 700; line-height: 1.05; letter-spacing: -0.06em; }
+.valores p { color: var(--texto-2); font-size: 1.0625rem; }
+.valores h3 { padding: 0 0.08em 0.14em 0; background: linear-gradient(var(--acento) 0 0) no-repeat 0 0 / 100% 100%, #cfe0f3; -webkit-background-clip: text; background-clip: text; color: transparent; }
+.valores .espera { background-size: 0 100%, auto; }
+.valores .visto { animation: entintar 1.1s 0.1s var(--curva) backwards; }
+@keyframes entintar { from { background-size: 0 100%, auto; } to { background-size: 100% 100%, auto; } }
+@media (max-width: 48rem) { .historia, .valores li { grid-template-columns: 1fr; } }

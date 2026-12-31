@@ -1,59 +1,46 @@
-# Notaria32
+# Notaría 32 | Edición 2027
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.0.0.
+Sitio institucional de la Notaría Pública 32 de Aguascalientes: servicios, horario, ubicación, contacto y blog.
 
-## Development server
+Desarrollado por [Softnext](https://www.softnext.tech/) © 2027.
 
-To start a local development server, run:
+## Uso
 
-```bash
-ng serve
-```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Requiere Node.js 20.19 o 22.12 en adelante (versiones LTS).
 
 ```bash
-ng generate component component-name
+npm ci
+npm start        # http://localhost:4200
+npm test         # pruebas con Karma y Chrome
+npm run build    # producción, en dist/Notaria32/browser
+npm run deploy   # compila y publica en GitHub Pages
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Publica siempre con `npm run deploy`. Al compilar se genera el HTML de cada página, con su propia vista previa para WhatsApp y su información para Google.
 
-```bash
-ng generate --help
-```
+## Dónde cambiar cada cosa
 
-## Building
+| Qué | Archivo |
+| --- | --- |
+| Teléfono, WhatsApp, correo, dirección y redes | `src/app/data/notaria.data.ts` |
+| Horario | `src/app/data/horario.data.ts` |
+| Servicios y documentos | `src/app/data/servicios.data.ts` |
+| Páginas de cada trámite | `src/app/data/tramites.data.ts` |
+| Lista "Prepara tus documentos" | usa los documentos de `tramites.data.ts` |
+| Preguntas frecuentes | `src/app/data/preguntas.data.ts` |
+| Respuestas del asistente | `src/app/data/asistente.ts` (también usa las preguntas y los servicios) |
+| Imagen al compartir | `public/images/compartir.jpg` (1200 × 630) |
+| Artículos del blog | `src/app/data/articulos.data.ts` |
+| Trámites destacados | `src/app/data/destacados.data.ts` (dibujos en `components/dibujo/dibujo.ts`) |
+| Colores, tipografía y botones | `src/styles.css` |
 
-To build the project run:
+- El teléfono, la dirección y el horario también están en `src/index.html` (datos para Google).
+- El sitemap se genera solo al compilar, con todas las páginas.
+- El asistente funciona dentro del navegador: no usa servicios externos ni guarda lo que se escribe.
+- Las preguntas con contenido legal deben revisarse si cambia el Código Civil de Aguascalientes.
 
-```bash
-ng build
-```
+## Identidad visual
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Paleta azul y tipografía Poppins del sitio original. El favicon es el logotipo de la oficina. Los iconos son de Boxicons (licencia MIT).
+- El formulario de contacto abre WhatsApp con el mensaje escrito; el sitio no guarda ni envía datos.
+- Las opciones de accesibilidad están en `src/app/core/accesibilidad.ts` y se guardan solo en el navegador de cada persona.

@@ -1,21 +1,26 @@
-import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { RouterModule } from '@angular/router';
+import { Component, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { Pwa } from '../../core/pwa';
+import { NOTARIA, whatsappUrl } from '../../data/notaria.data';
+import { TRAMITES } from '../../data/tramites.data';
+import { Pliegos } from '../pliegos/pliegos';
+import { Horarios } from '../horarios/horarios';
+import { Icono } from '../icono/icono';
 
 @Component({
   selector: 'app-footer',
-  imports: [CommonModule, RouterModule],
+  imports: [RouterLink, Pliegos, Horarios, Icono],
   templateUrl: './footer.html',
-  styleUrl: './footer.css'
+  styleUrl: './footer.css',
 })
 export class Footer {
+  protected readonly pwa = inject(Pwa);
+  protected readonly notaria = NOTARIA;
+  protected readonly tramites = TRAMITES;
+  protected readonly whatsapp = whatsappUrl();
 
-  direccion = 'Av. Adolfo López Mateos Ote. #1001 Piso 2 Despacho 212. Plaza Kristal. 20250 Aguascalientes, México';
-  telefonoFijo = '449 918 0727';
-  whatsapp = '449 173 8984';
-  correo = 'notaria32ags@hotmail.com';
-  facebookUrl = 'https://www.facebook.com/Notaria32Ags/?locale=es_LA';
-  instagramUrl = 'https://www.instagram.com/notaria32ags/';
-
-
+  protected subir(): void {
+    const suave = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    scrollTo({ top: 0, behavior: suave ? 'smooth' : 'instant' });
+  }
 }

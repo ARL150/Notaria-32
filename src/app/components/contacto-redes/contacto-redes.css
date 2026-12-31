@@ -1,65 +1,75 @@
-.contacto-redes {
-  width: 100%;
-  padding: 5rem 1.5rem;
-  background-color: #ffffff;
-  font-family: 'Poppins', sans-serif;
-  color: #001f3f;
-  text-align: center;
-  border-top: 1px solid #eaeef3;
-  border-bottom: 1px solid #eaeef3;
-}
+.titulo { margin-bottom: clamp(2rem, 4vw, 3rem); }
+.rejilla { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+.rejilla > * { border-radius: 1.5rem; }
+h3 { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; }
 
-.contacto-redes h2 {
-  font-size: 2.2rem;
-  margin-bottom: 2.5rem;
-  font-weight: 700;
-  color: #003366;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-}
+/* Arma el mensaje antes de abrir WhatsApp */
+.mensaje { position: relative; isolation: isolate; grid-area: span 2 / span 2; display: flex; flex-direction: column; align-items: start; overflow: hidden; padding: clamp(1.5rem, 3.5vw, 2.75rem); }
+.mensaje app-pliegos { z-index: -1; }
+.mensaje h3 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.1; letter-spacing: -0.045em; text-wrap: balance; }
+.mensaje p { margin-top: 0.625rem; color: var(--texto-2); }
+.campos { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; width: 100%; margin-top: 1.5rem; }
+.campos label { display: grid; gap: 0.375rem; min-width: 0; font-weight: 600; }
+.ancho { grid-column: 1 / -1; }
+.campos input, .campos select, .campos textarea { width: 100%; min-width: 0; min-height: 3.25rem; padding: 0.75rem 1rem; border: 2px solid transparent; border-radius: 1rem; background: #fff; color: var(--marino); font: 400 1rem/1.5 'Poppins', sans-serif; transition: border-color 0.2s, box-shadow 0.3s; }
+.campos textarea { resize: vertical; }
+.campos :focus-visible { border-color: #4d94db; border-radius: 1rem; outline: none; box-shadow: 0 0 0 4px rgba(77, 148, 219, 0.45); }
+.envio { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; }
+blockquote { width: fit-content; max-width: 26rem; padding: 0.875rem 1.25rem; border-radius: 1.25rem 1.25rem 1.25rem 0.25rem; background: #d9f5e3; color: #06281a; line-height: 1.5; overflow-wrap: anywhere; }
+.mensaje small { color: var(--texto-2); font-size: 1rem; }
+.mensaje small strong { display: block; color: #fff; font-size: 1.625rem; line-height: 1.2; letter-spacing: -0.04em; }
+/* El teléfono suena de vez en cuando */
+.suena { transform-origin: 50% 60%; animation: sonar 5s ease-in-out infinite; }
+@keyframes sonar { 0%, 80%, 100% { transform: none; } 83%, 89%, 95% { transform: rotate(-14deg); } 86%, 92% { transform: rotate(14deg); } }
 
-.contacto-redes h2 i {
-  color: #00509e;
-  font-size: 1.8rem;
-}
+.charla { display: grid; align-content: end; width: 100%; min-height: 7rem; margin-block: 1.25rem; }
+.charla blockquote { margin: 0; animation: enviar 0.6s var(--curva); transform-origin: 0 100%; }
+@keyframes enviar { from { opacity: 0; transform: translateY(1.5rem) scale(0.85); } }
+blockquote svg { display: inline-block; width: 1.5rem; margin-left: 0.25rem; vertical-align: -0.0625rem; }
+blockquote path { fill: none; stroke: #1a8fd1; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; animation: palomear 0.35s 0.5s backwards; }
+blockquote path + path { animation-delay: 0.7s; }
+@keyframes palomear { from { stroke-dashoffset: 1; } }
 
-.info-contacto p {
-  font-size: 1.05rem;
-  margin: 1rem 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  color: #445c74;
+.medio { display: flex; flex-direction: column; justify-content: space-between; gap: 3rem; padding: 1.5rem; background: #fff; transition: color 0.3s, translate 0.5s var(--curva), box-shadow 0.5s; }
+.medio:focus-visible { border-radius: 1.5rem; }
+.medio app-icono { transition: color 0.3s, scale 0.5s var(--curva), rotate 0.5s var(--curva); transform-origin: 0 50%; }
+.medio span, .medio strong { transition: color 0.3s; }
+.medio:focus-visible, .medio:focus-visible * { color: #fff; }
+@media (hover: hover) {
+  .medio:hover { translate: 0 -6px; box-shadow: 0 28px 40px -28px rgba(0, 31, 63, 0.55); }
+  .medio:hover, .medio:hover * { color: #fff; }
+  .medio:hover > app-icono { scale: 1.25; rotate: -8deg; }
 }
+.medio--llamar { --relleno: var(--marino); background: var(--acento); }
+.medio--llamar *, .medio--llamar strong { color: #fff !important; }
+/* Ondas de llamada */
+.ondas { position: relative; display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: 50%; background: rgba(255, 255, 255, 0.18); }
+.ondas::before, .ondas::after { content: ''; position: absolute; inset: 0; border: 2px solid #fff; border-radius: 50%; animation: onda 2.6s ease-out infinite; }
+.ondas::after { animation-delay: 1.3s; }
+.ondas app-icono { font-size: 1.75rem !important; }
+@keyframes onda { from { transform: none; opacity: 0.7; } 80%, to { transform: scale(2); opacity: 0; } }
+.red { min-height: 13rem; background: var(--celeste); }
+.red app-icono { font-size: 4rem !important; margin-left: -0.375rem; }
+.red strong { font-size: clamp(1rem, 1.6vw, 1.3125rem) !important; overflow-wrap: anywhere; }
+.medio app-icono { color: var(--acento); font-size: 2.25rem; }
+.medio span { color: var(--texto-2); line-height: 1.4; }
+.medio strong { display: block; color: var(--texto); font-size: 1.5rem; font-weight: 700; letter-spacing: -0.03em; }
+.medio .correo { font-size: clamp(0.75rem, 1.1vw, 0.9375rem); line-height: 2.1rem; letter-spacing: -0.02em; overflow-wrap: anywhere; }
 
-.info-contacto a {
-  color: #003366;
-  text-decoration: none;
-  font-weight: 600;
-  transition: color 0.3s ease;
+.atencion { grid-column: span 2; padding: clamp(1.5rem, 3vw, 2rem); background: #fff; }
+.atencion h3 { margin-bottom: 1rem; }
+.extra { grid-column: span 2; padding: clamp(1.5rem, 3vw, 2rem); background: #fff; }
+
+@media (max-width: 60rem) {
+  .rejilla { grid-template-columns: 1fr 1fr; }
+  .mensaje, .atencion, .extra { grid-area: auto; grid-column: 1 / -1; }
+  .medio { gap: 2rem; }
+  .medio .correo { font-size: 1.0625rem; }
 }
-
-.info-contacto a:hover {
-  color: #00509e;
-}
-
-.redes-sociales {
-  margin-top: 2.5rem;
-  display: flex;
-  justify-content: center;
-  gap: 2rem;
-}
-
-.redes-sociales a {
-  font-size: 2.6rem;
-  color: #003366;
-  transition: transform 0.3s ease, color 0.3s ease;
-}
-
-.redes-sociales a:hover {
-  color: #00509e;
-  transform: scale(1.1);
+@media (max-width: 40rem) {
+  .rejilla { grid-template-columns: minmax(0, 1fr); }
+  .campos { grid-template-columns: minmax(0, 1fr); }
+  .medio { flex-direction: row; align-items: center; justify-content: start; gap: 1.25rem; min-height: 0; }
+  .red app-icono { font-size: 2.75rem !important; margin: 0; }
+  .medio .correo { font-size: clamp(1rem, 4.6vw, 1.25rem); }
 }

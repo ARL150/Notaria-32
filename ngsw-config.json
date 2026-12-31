@@ -1,6 +1,6 @@
 {
   "$schema": "./node_modules/@angular/service-worker/config/schema.json",
-  "index": "/index.html",
+  "index": "/index.csr.html",
   "assetGroups": [
     {
       "name": "app",
@@ -9,10 +9,12 @@
         "files": [
           "/favicon.ico",
           "/index.csr.html",
-          "/index.html",
           "/manifest.webmanifest",
           "/*.css",
-          "/*.js"
+          "/*.js",
+          "/fonts/*.woff2",
+          "/images/logo-notaria-32.webp",
+          "/images/notario.webp"
         ]
       }
     },

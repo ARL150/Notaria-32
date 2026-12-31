@@ -1,18 +1,57 @@
-<section class="faq-section">
-    <div class="faq-container">
-        <h2>Preguntas Frecuentes</h2>
-        <p class="subtexto">Aquí responderemos las dudas más frecuentes relacionadas con nuestros trámites notariales.
-        </p>
-
-        <div class="faq-item" *ngFor="let faq of faqs; let i = index" (click)="toggleFaq(i)"
-            [class.abierta]="faq.abierta">
-            <div class="pregunta">
-                <span>{{ faq.pregunta }}</span>
-                <span class="icono">{{ faq.abierta ? '−' : '+' }}</span>
-            </div>
-            <div class="respuesta" *ngIf="faq.abierta">
-                {{ faq.respuesta }}
-            </div>
-        </div>
+@if (pagina()) {
+  <app-cabecera titulo="Preguntas frecuentes" texto="Aquí respondemos las dudas más frecuentes relacionadas con nuestros trámites notariales." />
+}
+<section id="preguntas" class="seccion">
+  <div class="contenedor rejilla">
+    <div class="lateral">
+      @if (pagina()) {
+        <h2 class="titulo">¿Qué quieres saber?</h2>
+        <p class="entrada">Busca una palabra o elige un tema.</p>
+      } @else {
+        <h2 class="titulo">Preguntas frecuentes</h2>
+        <p class="entrada">Aquí respondemos las dudas más frecuentes relacionadas con nuestros trámites notariales.</p>
+      }
+      @if (pagina()) {
+        <a class="boton" [href]="whatsapp" target="_blank" rel="noopener noreferrer">
+          <app-icono nombre="whatsapp" /> Hacer otra pregunta
+        </a>
+      } @else {
+        <a class="boton boton--contorno" routerLink="/preguntas">Ver las {{ total }} preguntas</a>
+      }
     </div>
+
+    <div>
+      @if (pagina()) {
+        <label class="buscador">
+          <span class="solo-lectores">Buscar en las preguntas</span>
+          <app-icono nombre="buscar" />
+          <input #campo type="search" placeholder="Busca: testamento, poder, costo" [value]="busqueda()" (input)="busqueda.set(campo.value)" />
+        </label>
+        <div class="temas" role="group" aria-label="Filtrar por tema">
+          <button type="button" [attr.aria-pressed]="!tema()" (click)="tema.set(null)">Todas</button>
+          @for (t of temas; track t) {
+            <button type="button" [attr.aria-pressed]="tema() === t" (click)="tema.set(t)">{{ t }}</button>
+          }
+        </div>
+        <p class="solo-lectores" aria-live="polite">{{ visibles().length }} preguntas</p>
+      }
+
+      <div class="lista">
+        @for (faq of visibles(); track faq.pregunta) {
+          <details [class.aparece]="!pagina()" [attr.name]="pagina() ? null : 'faq'">
+            <summary>{{ faq.pregunta }} <app-icono nombre="abajo" /></summary>
+            <p>{{ faq.respuesta }}</p>
+          </details>
+        } @empty {
+          <div class="vacio">
+            <p>No hay preguntas con esa búsqueda. Prueba con otra palabra o escríbenos por WhatsApp.</p>
+            <button type="button" class="boton boton--contorno" (click)="limpiar()">Ver todas</button>
+          </div>
+        }
+      </div>
+      @if (pagina()) {
+        <p class="nota">Información general; no sustituye la asesoría sobre tu caso.</p>
+      }
+    </div>
+  </div>
 </section>

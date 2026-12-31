@@ -1,0 +1,25 @@
+<section class="seccion seccion--alterna" aria-labelledby="titulo-destacados">
+  <div class="contenedor">
+    <h2 id="titulo-destacados" class="titulo">Trámites destacados</h2>
+    <ul>
+      @for (t of tramites; track t.nombre) {
+        <li class="aparece">
+          @if (t.slug) {
+            <a appTinta [routerLink]="['/servicios', t.slug]"><ng-container [ngTemplateOutlet]="cuerpo" [ngTemplateOutletContext]="{ $implicit: t, primero: $first }" /></a>
+          } @else {
+            <a appTinta [href]="t.whatsapp" target="_blank" rel="noopener noreferrer"><ng-container [ngTemplateOutlet]="cuerpo" [ngTemplateOutletContext]="{ $implicit: t, primero: false }" /></a>
+          }
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+<ng-template #cuerpo let-t let-primero="primero">
+  @if (primero) {
+    <app-pliegos />
+  }
+  <app-dibujo [nombre]="t.dibujo" />
+  <span class="texto"><strong>{{ t.nombre }}</strong> {{ t.texto }}</span>
+  <span class="ir"><app-icono [nombre]="t.slug ? 'flecha' : 'whatsapp'" /></span>
+</ng-template>

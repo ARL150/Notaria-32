@@ -1,22 +1,18 @@
 import { Component } from '@angular/core';
 import { Inicio } from '../inicio/inicio';
-import { Blog } from '../blog/blog';
-import { ContactoRedes } from '../contacto-redes/contacto-redes';
-import { Ubicacion } from '../ubicacion/ubicacion';
-import { Horarios } from '../horarios/horarios';
+import { Servicios } from '../servicios/servicios';
+import { Documentos } from '../documentos/documentos';
+import { Destacados } from '../destacados/destacados';
 import { Notario } from '../notario/notario';
 import { Faq } from '../faq/faq';
-import { Pagos } from '../pagos/pagos';
-import { CarruselComponent } from '../carrusel/carrusel';
-import { Servicios } from '../servicios/servicios';
+import { Lecturas } from '../lecturas/lecturas';
+import { Ubicacion } from '../ubicacion/ubicacion';
+import { Opiniones } from '../opiniones/opiniones';
+import { ContactoRedes } from '../contacto-redes/contacto-redes';
 
 @Component({
-  selector: 'app-home', 
-  standalone: true,
-  imports: [Inicio, Blog, ContactoRedes, Ubicacion, Horarios, Notario, Faq, Pagos, CarruselComponent, Servicios],
+  selector: 'app-home',
+  imports: [Documentos, Inicio, Servicios, Destacados, Notario, Faq, ContactoRedes, Opiniones, Lecturas, Ubicacion],
   templateUrl: './home.html',
-  styleUrl: './home.css'
 })
-export class Home {
-
-}
+export class Home {}

@@ -1,30 +1,86 @@
-<nav class="custom-navbar">
-  <div class="logo-visible">
-    <img src="./logo.png" alt="Logo Notaría 32" />
+<header>
+  <span class="avance" aria-hidden="true"></span>
+  <div class="barra" [class.barra--menu]="abierto()">
+    <div class="isla">
+      <a class="logo" routerLink="/" (click)="cerrar()" aria-label="Notaría Pública 32, inicio">
+        <img src="images/logo-notaria-32.webp" alt="" width="480" height="171" />
+      </a>
+
+      <nav class="enlaces" aria-label="Principal">
+        <ul>
+          @for (enlace of enlaces; track enlace.ruta) {
+            @if (enlace.ruta === '/servicios') {
+              <li class="con-panel" (pointerenter)="$event.pointerType === 'mouse' && tramites.set(true)" (pointerleave)="$event.pointerType === 'mouse' && tramites.set(false)" (focusout)="alSalir($event)">
+                <a [routerLink]="enlace.ruta" routerLinkActive="activo" ariaCurrentWhenActive="page" (click)="tramites.set(false)"><span [attr.data-texto]="enlace.texto">{{ enlace.texto }}</span></a>
+                <button type="button" aria-label="Ver trámites" aria-controls="panel-tramites" [attr.aria-expanded]="tramites()" (click)="tramites.set(!tramites())">
+                  <app-icono nombre="abajo" />
+                </button>
+                <div id="panel-tramites" class="panel" [class.panel--abierto]="tramites()">
+                  <div class="panel-caja oscuro">
+                    @for (area of areas; track area.id) {
+                      <div>
+                        <app-dibujo [nombre]="area.id" />
+                        <a class="area" routerLink="/servicios" [fragment]="area.id" (click)="tramites.set(false)">{{ area.nombre }}</a>
+                        @for (t of area.tramites; track t.slug) {
+                          <a [routerLink]="['/servicios', t.slug]" (click)="tramites.set(false)">{{ t.nombre }}</a>
+                        }
+                      </div>
+                    }
+                  </div>
+                </div>
+              </li>
+            } @else {
+              <li>
+                <a [routerLink]="enlace.ruta" routerLinkActive="activo" [routerLinkActiveOptions]="{ exact: enlace.ruta === '/' }" ariaCurrentWhenActive="page"><span [attr.data-texto]="enlace.texto">{{ enlace.texto }}</span></a>
+              </li>
+            }
+          }
+        </ul>
+      </nav>
+
+      <a class="boton boton--barra" [href]="whatsapp" target="_blank" rel="noopener noreferrer">Escríbenos</a>
+
+      <button type="button" class="ajustes" popovertarget="panel-accesibilidad" aria-label="Opciones de accesibilidad"><app-icono nombre="accesibilidad" /></button>
+      <button #boton type="button" class="alternar" (click)="alternar()" aria-controls="menu"
+        [attr.aria-expanded]="abierto()" [attr.aria-label]="abierto() ? 'Cerrar menú' : 'Abrir menú'">
+        <span></span><span></span>
+      </button>
+    </div>
   </div>
 
-  <ul class="navbar-center">
-    <li><a class="navbar-item nav-link" [routerLink]="['/home']" routerLinkActive="active">Inicio</a></li>
-    <li><a class="navbar-item nav-link" [routerLink]="['/servicios']" routerLinkActive="active">Servicios</a></li>
-    <li><a class="navbar-item nav-link" [routerLink]="['/nosotros']" routerLinkActive="active">Nosotros</a></li>
-    <li><a class="navbar-item nav-link" [routerLink]="['/contacto']" routerLinkActive="active">Contacto</a></li>
-    <li><a class="navbar-item nav-link" [routerLink]="['/blog']" routerLinkActive="active">Blog</a></li>
-  </ul>
+  <div id="menu" class="menu oscuro" [class.menu--abierto]="abierto()">
+    @if (abierto()) {
+      <app-pliegos />
+    }
+    <div class="contenedor menu-cuerpo">
+      <nav aria-label="Menú">
+        <ul>
+          @for (enlace of enlaces; track enlace.ruta) {
+            <li [style.--i]="$index">
+              <a [routerLink]="enlace.ruta" routerLinkActive="activo" [routerLinkActiveOptions]="{ exact: enlace.ruta === '/' }" ariaCurrentWhenActive="page" (click)="cerrar()">
+                <span>{{ enlace.texto }}</span> <app-icono nombre="flecha" />
+              </a>
+            </li>
+          }
+        </ul>
+      </nav>
 
-  <div class="navbar-burger-container">
-    <!-- Ícono hamburguesa -->
-    <div class="navbar-burger-icon" (click)="toggleBurger()">
-      <i class="fas" [ngClass]="burgerActive ? 'fa-times' : 'fa-bars'"></i>
-    </div>
-
-    <!-- Menú móvil desplegable -->
-    <div class="mobile-menu" *ngIf="burgerActive">
-      <a class="mobile-link" [routerLink]="['/home']" (click)="closeBurger()">Inicio</a>
-      <a class="mobile-link" [routerLink]="['/servicios']" (click)="closeBurger()">Servicios</a>
-      <a class="mobile-link" [routerLink]="['/nosotros']" (click)="closeBurger()">Nosotros</a>
-      <a class="mobile-link" [routerLink]="['/contacto']" (click)="closeBurger()">Contacto</a>
-      <a class="mobile-link" [routerLink]="['/ubicacion']" (click)="closeBurger()">Ubicación</a>
-      <a class="mobile-link" [routerLink]="['/blog']" (click)="closeBurger()">Blog</a>
+      <div class="menu-pie" [style.--i]="enlaces.length">
+        <div class="buscados" role="group" aria-label="Trámites">
+          @for (t of todos; track t.slug) {
+            <a [routerLink]="['/servicios', t.slug]" (click)="cerrar()">{{ t.nombre }}</a>
+          }
+        </div>
+        <app-horarios compacto />
+        <div class="accesos">
+          <a [href]="whatsapp" target="_blank" rel="noopener noreferrer"><app-icono nombre="whatsapp" /> WhatsApp</a>
+          <a [href]="notaria.telefonoUrl"><app-icono nombre="telefono" /> Llamar</a>
+          <a [href]="notaria.comoLlegarUrl" target="_blank" rel="noopener noreferrer"><app-icono nombre="mapa" /> Cómo llegar</a>
+          @if (pwa.instalable()) {
+            <button type="button" (click)="pwa.instalar()"><app-icono nombre="descargar" /> Instalar app</button>
+          }
+        </div>
+      </div>
     </div>
   </div>
-</nav>
+</header>

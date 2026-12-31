@@ -1,21 +1,103 @@
-<section class="servicios-section">
-  <div class="container">
-    <h2 class="titulo">Nuestros Servicios</h2>
-    <p class="subtitulo">Conoce las áreas en las que podemos apoyarte con total legalidad, confianza y profesionalismo.
-    </p>
-    <br>
-    <div class="categorias">
-      <div class="categoria" *ngFor="let servicio of servicios">
-        <div class="icono-categoria">
-          <i class='bx bx-folder'></i>
-        </div>
-        <h3>{{ servicio.categoria }}</h3>
-        <ul>
-          <li *ngFor="let item of servicio.items">
-            <i class='bx bx-chevron-right'></i> {{ item }}
-          </li>
-        </ul>
-      </div>
+@if (pagina()) {
+  <app-cabecera titulo="Nuestros servicios" texto="Conoce las áreas en las que podemos apoyarte con total legalidad, confianza y profesionalismo." />
+  <section class="areas">
+    <div class="contenedor">
+      <nav [id]="elegida()" aria-label="Áreas de servicio">
+        @for (area of areas; track area.id) {
+          <a appTinta routerLink="/servicios" [fragment]="area.id" [attr.aria-current]="area.id === elegida() ? 'true' : null">
+            <app-dibujo [nombre]="area.id" />
+            <span>{{ area.categoria }}</span>
+          </a>
+        }
+      </nav>
+
+      <!-- Todas las áreas están en el HTML; solo se muestra la elegida -->
+      @for (area of areas; track area.id) {
+        <article [hidden]="area.id !== elegida()">
+          <header>
+            <h2>{{ area.categoria }}</h2>
+            <p>{{ area.resumen }}</p>
+          </header>
+          <ul class="tarjetas">
+            @for (item of area.items; track item.nombre) {
+              <li [style.--i]="$index">
+                @if (item.slug) {
+                  <a appTinta [routerLink]="['/servicios', item.slug]">
+                    <strong>{{ item.nombre }}</strong> {{ item.descripcion }} <app-icono nombre="flecha" />
+                  </a>
+                } @else {
+                  <a appTinta [href]="consultar(item.nombre)" target="_blank" rel="noopener noreferrer">
+                    <strong>{{ item.nombre }}</strong> {{ item.descripcion }} <app-icono nombre="whatsapp" />
+                  </a>
+                }
+              </li>
+            }
+          </ul>
+          <div class="papeles">
+            <h3>Qué conviene tener a la mano</h3>
+            <ul>
+              @for (documento of area.documentos; track documento) {
+                <li>{{ documento }}</li>
+              }
+            </ul>
+            <p>La lista puede variar según el caso. Confírmala con nosotros antes de venir.</p>
+            <a class="boton" [href]="consultar(area.categoria)" target="_blank" rel="noopener noreferrer"
+              [attr.aria-label]="'Consultar por WhatsApp: ' + area.categoria">
+              <app-icono nombre="whatsapp" /> Consultar
+            </a>
+          </div>
+        </article>
+      }
     </div>
-  </div>
-</section>
+  </section>
+} @else {
+  <section class="seccion seccion--alterna">
+    <div class="contenedor">
+      <h2 class="titulo">Nuestros servicios</h2>
+      <p class="entrada">Conoce las áreas en las que podemos apoyarte con total legalidad, confianza y profesionalismo.</p>
+
+      <div class="explorador">
+        <div class="pestanas" role="tablist" aria-label="Áreas de servicio" (keydown)="teclado($event)">
+          @for (area of areas; track area.id) {
+            <button type="button" role="tab" [id]="'pestana-' + area.id" aria-controls="panel-servicios"
+              [attr.aria-selected]="$index === indice()" [tabindex]="$index === indice() ? 0 : -1" (click)="elegir($index)">
+              {{ area.categoria }}
+            </button>
+          }
+        </div>
+
+        <div id="panel-servicios" class="panel oscuro" role="tabpanel" [attr.aria-labelledby]="'pestana-' + actual().id">
+          <app-pliegos />
+          @for (area of [actual()]; track area.id) {
+            <div class="contenido">
+              <div class="portadilla">
+                <p>{{ area.resumen }}</p>
+                <app-dibujo [nombre]="area.id" />
+              </div>
+              <ul>
+                @for (item of area.items; track item.nombre) {
+                  <li [style.--i]="$index">
+                    @if (item.slug) {
+                      <a [routerLink]="['/servicios', item.slug]">
+                        <span><strong>{{ item.nombre }}</strong>{{ item.descripcion }}</span>
+                        <app-icono nombre="flecha" />
+                      </a>
+                    } @else {
+                      <a [href]="consultar(item.nombre)" target="_blank" rel="noopener noreferrer"
+                        [attr.aria-label]="'Consultar por WhatsApp: ' + item.nombre">
+                        <span><strong>{{ item.nombre }}</strong>{{ item.descripcion }}</span>
+                        <app-icono nombre="whatsapp" />
+                      </a>
+                    }
+                  </li>
+                }
+              </ul>
+            </div>
+          }
+        </div>
+      </div>
+      <a class="enlace" routerLink="/servicios">Ver todos los servicios y documentos <app-icono nombre="flecha" /></a>
+    </div>
+  </section>
+}
+<app-proceso />

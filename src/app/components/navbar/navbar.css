@@ -1,142 +1,136 @@
-/* NAVBAR BASE */
-.custom-navbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 1.2rem 2rem;
-  background: rgba(255, 255, 255, 0.4);
-  backdrop-filter: blur(10px);
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
-}
+:host { position: sticky; top: 0; z-index: 50; display: block; height: var(--alto-barra); margin-bottom: calc(-1 * var(--alto-barra)); view-transition-name: barra; }
 
-/* LOGO */
-.logo-visible {
-  display: flex;
-  align-items: center;
-  max-height: 20px;
-  filter: grayscale(100%) brightness(50%);
+/* Línea que indica cuánto se ha recorrido de la página */
+.avance { position: absolute; inset: 0 0 auto; z-index: 3; height: 3px; background: #4d94db; transform: scaleX(0); transform-origin: left; }
+@supports (animation-timeline: scroll()) {
+  .avance { animation: avance linear both; animation-timeline: scroll(root); }
 }
-
-.logo-visible img {
-  max-height: 150px;
-  object-fit: contain;
-}
-
-/* MENÚ CENTRAL (oculto en móvil) */
-.navbar-center {
-  display: flex;
-  gap: 2.5rem;
-  justify-content: center;
-  flex: 1;
-  animation: fadeIn 1s ease-in-out;
-}
-
-/* ENLACES */
-.navbar-item.nav-link {
-  color: #333;
-  font-weight: 600;
-  font-size: 1.2rem;
-  position: relative;
-  padding: 0.5rem 1rem;
-  border-radius: 10px;
-  text-decoration: none;
-  transition: all 0.3s ease;
-}
-
-.navbar-item.nav-link::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  bottom: -4px;
-  width: 0%;
-  height: 2px;
-  background-color: #ffffff;
-  transition: width 0.3s ease;
-}
-
-.navbar-item.nav-link:hover::after {
-  width: 100%;
-}
-
-.navbar-item.nav-link:hover {
-  color: #ffffff;
-  background-color: rgba(0, 31, 63, 0.55);
-  backdrop-filter: blur(2px);
-}
-
-/* CONTENEDOR DEL ÍCONO Y MENÚ HAMBURGUESA */
-.navbar-burger-container {
-  position: relative; /* Para el menú móvil absoluto dentro */
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-}
-
-/* ÍCONO DE HAMBURGUESA SIEMPRE VISIBLE */
-.navbar-burger-icon {
-  color: #333;
-  font-size: 2rem;
-  cursor: pointer;
-  transition: color 0.3s ease;
-  display: flex;
-  align-items: center;
-}
-
-.navbar-burger-icon:hover {
-  color: #001f3f;
-}
-
-/* MENÚ MÓVIL */
-.mobile-menu {
-  position: absolute;
-  top: 100%; /* Justo debajo del ícono hamburguesa */
-  right: 0;
-  background-color: #ffffffee;
-  box-shadow: 0 8px 16px rgba(0, 31, 63, 0.1);
-  border-radius: 12px;
-  padding: 1rem 2rem;
-  z-index: 99;
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  min-width: 180px;
-  animation: fadeIn 0.3s ease;
-}
-
-.mobile-link {
-  text-decoration: none;
-  color: #001f3f;
-  font-weight: 600;
-  font-size: 1.1rem;
-  transition: color 0.2s ease;
-}
-
-.mobile-link:hover {
-  color: #0051a3;
-}
-
-/* ANIMACIÓN */
-@keyframes fadeIn {
-  0% {
-    opacity: 0;
-    transform: translateY(-20px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
+/* Isla flotante: se compacta en cuanto se empieza a bajar */
+.barra { position: relative; z-index: 2; padding: calc(0.875rem + env(safe-area-inset-top)) clamp(0.75rem, 3vw, 1.5rem) 0; }
+.isla { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; max-width: 74rem; min-height: 4rem; margin-inline: auto; padding: 0.5rem 0.625rem 0.5rem 1.5rem; border-radius: 999px; background: #fff; box-shadow: 0 0 0 1px rgba(0, 31, 63, 0.08), 0 12px 32px -12px rgba(0, 31, 63, 0.35); transition: background-color 0.3s, box-shadow 0.3s; }
+@supports (animation-timeline: scroll()) {
+  @media (min-width: 68.01rem) and (prefers-reduced-motion: no-preference) {
+    .isla { animation: compactar linear both; animation-timeline: scroll(root); animation-range: 0 18rem; }
   }
 }
+.logo { flex: none; transition: scale 0.5s var(--curva); }
+.logo:hover { scale: 1.06; }
+.logo img { width: auto; height: 2.5rem; transition: filter 0.3s; }
 
-/* RESPONSIVE */
-@media (max-width: 768px) {
-  .navbar-center {
-    display: none; /* Ocultamos menú horizontal */
-  }
+.enlaces ul { display: flex; }
+.enlaces li { display: flex; }
+.enlaces li > a { position: relative; z-index: 1; display: flex; align-items: center; min-height: 2.75rem; padding-inline: 1rem; border-radius: 999px; color: var(--texto-2); font-size: 0.9375rem; font-weight: 600; transition: color 0.25s; }
+.enlaces li > a:hover { color: var(--acento); }
+.enlaces li > a.activo { background: var(--acento); color: #fff; }
+.con-panel > a { padding-right: 2.25rem !important; }
+.con-panel > button { z-index: 2; width: 1.75rem; margin-left: -2.125rem; padding: 0; border: 0; background: none; color: var(--texto-2); cursor: pointer; transition: color 0.25s, rotate 0.3s var(--curva); }
+.con-panel > button app-icono { display: block; margin: auto; }
+.con-panel > button[aria-expanded='true'] { rotate: 180deg; }
+.con-panel > a.activo + button { color: #fff; }
 
-  .navbar-burger-icon {
-    display: flex; /* Siempre visible */
-  }
+/* Al señalar, la palabra gira y sube su relevo en azul */
+.enlaces li > a { overflow: hidden; }
+.enlaces li > a span { position: relative; display: block; line-height: 1.5; transition: transform 0.45s var(--curva); }
+.enlaces li > a span::after { content: attr(data-texto); content: attr(data-texto) / ''; position: absolute; left: 0; top: 160%; color: var(--acento); transform: rotate(8deg); transform-origin: 0 0; transition: transform 0.45s var(--curva); }
+.enlaces li > a.activo span::after { color: #fff; }
+@media (hover: hover) {
+  .enlaces li:hover > a span { transform: translateY(-160%); }
+  .enlaces li:hover > a span::after { transform: none; }
 }
+
+/* La página actual conserva su cápsula; otra, más clara, sigue al cursor de enlace en enlace */
+@supports (anchor-name: --a) {
+  .enlaces li > a.activo { anchor-name: --capsula; background: none; }
+  .enlaces ul::before, .enlaces ul::after { content: ''; position: absolute; top: anchor(top); left: anchor(left); width: anchor-size(width); height: anchor-size(height); border-radius: 999px; transition: left 0.45s var(--curva), width 0.45s var(--curva), opacity 0.25s; }
+  .enlaces ul::before { position-anchor: --capsula; background: var(--acento); }
+  .enlaces ul::after { position-anchor: --senal; background: var(--celeste); opacity: 0; }
+  .enlaces li:hover > a:not(.activo) { anchor-name: --senal; }
+  .enlaces ul:has(li:hover > a:not(.activo))::after { opacity: 1; }
+}
+
+.panel { position: absolute; inset: 100% 0 auto; padding-top: 0.75rem; visibility: hidden; opacity: 0; transform: translateY(-0.75rem); transition: opacity 0.2s, transform 0.4s var(--curva), visibility 0s 0.2s; }
+.panel--abierto { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
+.panel-caja { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; padding: 2rem; border-radius: 1.75rem; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14), 0 32px 64px -24px rgba(0, 16, 36, 0.7); }
+.panel app-dibujo { display: block; width: 3.5rem; margin-bottom: 0.75rem; }
+.panel a { display: flex; align-items: center; width: fit-content; min-height: 2.5rem; color: var(--texto-2); font-size: 0.9375rem; line-height: 1.35; transition: color 0.2s, translate 0.3s var(--curva); }
+.panel-caja > div { padding: 0.75rem; margin: -0.75rem; border-radius: 1.25rem; transition: background-color 0.3s; }
+.panel-caja > div:hover { background: rgba(255, 255, 255, 0.08); }
+.panel app-dibujo { color: #a9c4e2; transition: color 0.3s, transform 0.5s var(--curva); transform-origin: 0 100%; }
+.panel-caja > div:hover app-dibujo { color: #fff; transform: scale(1.15); }
+.panel a { background: linear-gradient(currentColor 0 0) no-repeat 0 80% / 0 2px; transition: color 0.2s, background-size 0.4s var(--curva); }
+.panel a:hover { color: #fff; background-size: 100% 2px; }
+.panel .area { min-height: 3.25rem; color: #fff; font-size: 1.0625rem; font-weight: 700; letter-spacing: -0.02em; }
+
+.boton--barra { flex: none; min-height: 3rem; padding-block: 0.5rem; --tinta: var(--acento); background-color: var(--marino); font-size: 0.9375rem; }
+
+/* En celular, las opciones de accesibilidad van en la barra y no flotando sobre el contenido */
+.ajustes { display: none; place-items: center; width: 3rem; height: 3rem; margin-left: auto; padding: 0; border: 0; border-radius: 50%; background: var(--celeste); color: var(--marino); font-size: 1.625rem; cursor: pointer; }
+.barra--menu .ajustes { visibility: hidden; }
+@media (max-width: 36rem) { .ajustes { display: grid; } }
+
+.alternar { display: none; position: relative; flex: none; width: 3rem; height: 3rem; padding: 0; border: 0; border-radius: 50%; background: var(--marino); cursor: pointer; transition: background-color 0.3s; }
+.alternar:focus-visible { border-radius: 50%; }
+.alternar span { position: absolute; left: 0.9375rem; top: calc(50% - 1px); width: 1.125rem; height: 2px; border-radius: 2px; background: #fff; transition: transform 0.4s var(--curva), background-color 0.3s; }
+.alternar span:first-child { transform: translateY(-4px); }
+.alternar span:last-child { transform: translateY(4px) scaleX(0.65); transform-origin: right; }
+.alternar[aria-expanded='true'] { background: #fff; }
+.alternar[aria-expanded='true'] span { background: var(--marino); transform-origin: center; }
+.alternar[aria-expanded='true'] span:first-child { transform: rotate(45deg); }
+.alternar[aria-expanded='true'] span:last-child { transform: rotate(-45deg); }
+
+.menu { display: none; }
+
+@media (max-width: 68rem) {
+  .enlaces { display: none; }
+  .alternar { display: block; }
+  .boton--barra { margin-left: auto; }
+  .isla { gap: 0.75rem; padding-left: 1.25rem; }
+
+  .barra--menu .isla { background: transparent; box-shadow: none; }
+  .barra--menu .logo img { filter: invert(1); }
+  .barra--menu .boton--barra { visibility: hidden; }
+
+  /* El menú se abre en círculo desde el botón */
+  .menu {
+    --origen: calc(100% - clamp(0.75rem, 3vw, 1.5rem) - 2.125rem) 2.875rem;
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    display: block;
+    height: 100dvh;
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+    visibility: hidden;
+    clip-path: circle(0 at var(--origen));
+    transition: clip-path 0.6s var(--curva), visibility 0s 0.6s;
+  }
+  .menu--abierto { visibility: visible; clip-path: circle(150vmax at var(--origen)); transition: clip-path 0.8s var(--curva), visibility 0s; }
+  .menu app-pliegos { opacity: 0.8; }
+  .menu-cuerpo { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 1.25rem; min-height: 100%; padding-top: calc(var(--alto-barra) + env(safe-area-inset-top) + 0.5rem); padding-bottom: calc(1.25rem + env(safe-area-inset-bottom)); }
+
+  .menu nav a { display: flex; align-items: center; justify-content: space-between; min-height: clamp(2.75rem, 6.6dvh, 4.5rem); overflow: hidden; font-size: clamp(1.625rem, 4.7dvh, 2.75rem); font-weight: 700; line-height: 1.2; letter-spacing: -0.045em; }
+  .menu nav app-icono { font-size: 1.5rem; opacity: 0; transform: translateX(-0.75rem); transition: opacity 0.2s, transform 0.3s var(--curva); }
+  .menu nav a:hover app-icono, .menu nav a.activo app-icono { opacity: 1; transform: none; }
+  /* Al señalar un enlace, los demás se atenúan */
+  .menu nav ul:has(a:hover) a:not(:hover) { color: var(--acento); }
+  .menu nav a.activo { color: var(--acento); }
+
+  /* Los enlaces suben desde detrás de su renglón */
+  .menu nav span { transform: translateY(110%) rotate(4deg); transform-origin: left; }
+  .menu--abierto nav span { transform: none; transition: transform 0.8s var(--curva); transition-delay: calc(0.12s + var(--i) * 0.05s); }
+  .menu-pie { opacity: 0; transform: translateY(1.5rem); }
+  .menu--abierto .menu-pie { opacity: 1; transform: none; transition: opacity 0.5s, transform 0.6s var(--curva); transition-delay: calc(0.12s + var(--i) * 0.05s); }
+
+  .buscados { display: flex; gap: 0.5rem; margin: 0 calc(-1 * clamp(1.25rem, 4vw, 2rem)) 1.25rem; padding-inline: clamp(1.25rem, 4vw, 2rem); overflow-x: auto; scrollbar-width: none; }
+  .buscados::-webkit-scrollbar { display: none; }
+  .buscados a { flex: none; display: flex; align-items: center; min-height: 2.75rem; padding-inline: 1.125rem; border-radius: 999px; background: #0b3157; color: #fff; font-size: 0.9375rem; font-weight: 600; }
+
+  .accesos { display: grid; grid-template-columns: repeat(auto-fit, minmax(5rem, 1fr)); gap: 0.5rem; margin-top: 1.125rem; }
+  .accesos > * { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.25rem; min-height: 4.25rem; padding: 0.5rem; border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 1.25rem; background: var(--marino); color: #fff; font-size: 0.875rem; font-weight: 600; line-height: 1.2; text-align: center; cursor: pointer; transition: background-color 0.2s; }
+  .accesos app-icono { font-size: 1.375rem; }
+  .accesos > :first-child { border-color: #fff; background: #fff; color: var(--marino); }
+  .accesos > :not(:first-child):hover { background: #0b3157; }
+}
+
+/* En celular ya está el botón flotante de WhatsApp */
+@media (max-width: 36rem) { .boton--barra { display: none; } }

@@ -1,25 +1,44 @@
-<section class="inicio-presentacion">
-  <div class="container-inicio">
-    <h1 class="titulo">Notaría Pública 32</h1>
-    <p class="subtitulo">Más de 20 años de experiencia en Aguascalientes</p>
+<section class="portada oscuro">
+  <app-pliegos />
+  <div class="contenedor rejilla">
+    <div class="entra">
+      <h1 aria-label="Notaría Pública 32"><span aria-hidden="true"><i>Notaría</i></span><span aria-hidden="true"><i>Pública 32</i></span></h1>
+      <p class="lema">Más de 20 años de experiencia en Aguascalientes</p>
+      <!-- Los trámites pasan uno tras otro; están todos, como texto, más abajo -->
+      <div class="rodillo" aria-hidden="true"><ul>
+        @for (t of rodillo; track $index) {
+          <li>{{ t }}</li>
+        }
+      </ul></div>
+      <p class="intro">
+        Ofrecemos una amplia gama de servicios legales y notariales, asegurando siempre la satisfacción y seguridad de
+        nuestros clientes. Brindamos respaldo legal confiable para la realización de diversos trámites notariales.
+      </p>
+      <div class="acciones">
+        <a class="boton" [href]="whatsapp" target="_blank" rel="noopener noreferrer">
+          <app-icono nombre="whatsapp" /> Contáctanos
+        </a>
+        <a class="boton boton--contorno" routerLink="/servicios">Ver servicios</a>
+      </div>
+    </div>
+    <app-firma />
+  </div>
 
-    <p class="descripcion">
-      Ofrecemos una amplia gama de servicios legales y notariales, asegurando siempre la satisfacción y seguridad de
-      nuestros clientes. Brindamos respaldo legal confiable para la realización de diversos trámites notariales.
+  <div class="contenedor franja">
+    <app-horarios compacto />
+    <a [href]="notaria.telefonoUrl"><strong>{{ notaria.telefono }}</strong> Llama a la notaría</a>
+    <a [href]="notaria.comoLlegarUrl" target="_blank" rel="noopener noreferrer"><strong>Plaza Kristal</strong> Segundo Piso, Despacho 212</a>
+  </div>
+</section>
+
+<section class="compromiso">
+  <div class="contenedor">
+    <p class="frase" appAlVer>
+      @for (p of palabras; track $index) {<span [style.--i]="$index" [class.fuerte]="p.fuerte">{{ p.texto }}</span>{{ ' ' }}}
     </p>
-
-    <p class="descripcion">
-      En la Notaría Pública 32, ofrecemos asesoría profesional en cada uno de nuestros servicios, garantizando
-      honestidad, imparcialidad y un estricto cumplimiento de la legalidad.
-    </p>
-
-    <p class="descripcion">
+    <p class="equipo">
       Nuestro equipo está altamente capacitado y comprometido con la excelencia, asegurando que cada proceso se realice
       de manera eficiente y transparente.
     </p>
-
-    <a href="https://wa.me/524491738984" class="boton-contacto" target="_blank" rel="noopener noreferrer">
-      Contáctanos
-    </a>
   </div>
 </section>

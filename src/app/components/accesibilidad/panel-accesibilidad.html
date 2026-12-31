@@ -1,0 +1,29 @@
+<button type="button" class="abrir" popovertarget="panel-accesibilidad" aria-label="Opciones de accesibilidad">
+  <app-icono nombre="accesibilidad" />
+</button>
+
+<div id="panel-accesibilidad" popover="auto" role="dialog" aria-labelledby="titulo-accesibilidad">
+  <div class="tope">
+    <h2 id="titulo-accesibilidad">Accesibilidad</h2>
+    <button type="button" class="cerrar" popovertarget="panel-accesibilidad" popovertargetaction="hide" aria-label="Cerrar"><span></span></button>
+  </div>
+
+  <div class="tamano" role="group" aria-label="Tamaño del texto">
+    <button type="button" [disabled]="a11y.texto() === 0" (click)="a11y.cambiarTexto(-1)" aria-label="Reducir texto">A</button>
+    <span aria-live="polite">Texto {{ a11y.porcentaje() }}%</span>
+    <button type="button" class="mayor" [disabled]="a11y.texto() === a11y.maximo" (click)="a11y.cambiarTexto(1)" aria-label="Agrandar texto">A</button>
+  </div>
+
+  @for (ajuste of ajustes; track ajuste.id) {
+    <button type="button" class="opcion" role="switch" [attr.aria-checked]="a11y.activos().has(ajuste.id)" (click)="a11y.alternar(ajuste.id)">
+      {{ ajuste.texto }} <i></i>
+    </button>
+  }
+
+  @if (a11y.puedeLeer()) {
+    <button type="button" class="boton" (click)="a11y.leer()">{{ a11y.leyendo() ? 'Detener lectura' : 'Escuchar esta página' }}</button>
+  }
+  @if (a11y.modificado()) {
+    <button type="button" class="restablecer" (click)="a11y.restablecer()">Restablecer</button>
+  }
+</div>

@@ -1,33 +1,43 @@
-import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, computed, input, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { whatsappUrl } from '../../data/notaria.data';
+import { PREGUNTAS, Tema } from '../../data/preguntas.data';
+import { Cabecera } from '../cabecera/cabecera';
+import { Icono } from '../icono/icono';
+
+const sinAcentos = (texto: string) => texto.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
+
+/** En el inicio muestra las destacadas; como página propia, todas, con búsqueda y temas. */
 @Component({
   selector: 'app-faq',
-  imports: [CommonModule],
+  imports: [Cabecera, Icono, RouterLink],
   templateUrl: './faq.html',
-  styleUrl: './faq.css'
+  styleUrl: './faq.css',
 })
 export class Faq {
-faqs = [
-    {
-      pregunta: '¿Qué documentos necesito para un trámite de compraventa?',
-      respuesta: 'Necesitas identificación oficial, comprobante de domicilio, escrituras previas y CURP. También puede variar según el caso.',
-      abierta: false
-    },
-    {
-      pregunta: '¿Puedo realizar un testamento sin testigos?',
-      respuesta: 'Sí, en México existe el testamento público abierto que se realiza directamente ante notario sin testigos.',
-      abierta: false
-    },
-    {
-      pregunta: '¿Cuánto tarda un trámite notarial?',
-      respuesta: 'Depende del tipo de trámite, pero generalmente entre 3 y 10 días hábiles.',
-      abierta: false
-    }
-  ];
+  readonly pagina = input<boolean | undefined>(false);
 
-toggleFaq(index: number) {
-  console.log('Click en la pregunta:', index);
-  this.faqs[index].abierta = !this.faqs[index].abierta;
-}
+  protected readonly total = PREGUNTAS.length;
+  protected readonly temas = [...new Set(PREGUNTAS.map((p) => p.tema))].sort((a, b) =>
+    a === 'Generales' ? -1 : b === 'Generales' ? 1 : 0,
+  );
+  protected readonly whatsapp = whatsappUrl('Hola, tengo una duda sobre un trámite.');
 
+  readonly busqueda = signal('');
+  readonly tema = signal<Tema | null>(null);
+
+  readonly visibles = computed(() => {
+    if (!this.pagina()) return PREGUNTAS.filter((p) => p.destacada);
+    const palabras = sinAcentos(this.busqueda()).split(/\s+/).filter(Boolean);
+    const tema = this.tema();
+    return PREGUNTAS.filter((p) => {
+      const texto = sinAcentos(`${p.pregunta} ${p.respuesta} ${p.tema}`);
+      return (!tema || p.tema === tema) && palabras.every((palabra) => texto.includes(palabra));
+    });
+  });
+
+  protected limpiar(): void {
+    this.busqueda.set('');
+    this.tema.set(null);
+  }
 }

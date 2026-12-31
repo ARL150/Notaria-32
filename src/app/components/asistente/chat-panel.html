@@ -1,0 +1,38 @@
+<header class="oscuro">
+  <div><strong>Asistente Notaría 32</strong><span>Respuestas automáticas</span></div>
+  <button type="button" (click)="cerrar.emit()" aria-label="Cerrar asistente"><app-icono nombre="abajo" /></button>
+</header>
+
+<div #historial class="historial" role="log" aria-live="polite" tabindex="0" aria-label="Conversación">
+  @for (m of mensajes(); track $index) {
+    <div class="mensaje" [class.propio]="m.propio">
+      <p>{{ m.texto }}</p>
+      @if (m.lista) {
+        <ul>
+          @for (dato of m.lista; track dato) {
+            <li>{{ dato }}</li>
+          }
+        </ul>
+      }
+      @if (m.enlace; as enlace) {
+        <a [href]="enlace.url" target="_blank" rel="noopener noreferrer">{{ enlace.texto }} <app-icono nombre="flecha" /></a>
+      }
+    </div>
+    @if ($last && m.opciones) {
+      <div class="opciones">
+        @for (opcion of m.opciones; track opcion) {
+          <button type="button" (click)="enviar(opcion)">{{ opcion }}</button>
+        }
+      </div>
+    }
+  }
+  @if (escribiendo()) {
+    <div class="mensaje puntos" aria-label="Escribiendo"><i></i><i></i><i></i></div>
+  }
+</div>
+
+<form (submit)="$event.preventDefault(); enviar(campo.value)">
+  <input #campo type="text" placeholder="Escribe tu duda" aria-label="Escribe tu duda" autocomplete="off" maxlength="200" enterkeyhint="send" />
+  <button type="submit" aria-label="Enviar"><app-icono nombre="arriba" /></button>
+</form>
+<p class="aviso">Información general, no es asesoría legal. No escribas datos personales.</p>

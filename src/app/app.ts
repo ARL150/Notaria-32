@@ -1,27 +1,28 @@
-import { Component } from '@angular/core';
+import { ViewportScroller } from '@angular/common';
+import { Component, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { PanelAccesibilidad } from './components/accesibilidad/panel-accesibilidad';
 import { Navbar } from './components/navbar/navbar';
 import { Footer } from './components/footer/footer';
-import { CarruselComponent } from './components/carrusel/carrusel';
-import { Ubicacion } from './components/ubicacion/ubicacion';
+import { Asistente } from './components/asistente/asistente';
+import { AvisoApp } from './components/aviso-app/aviso-app';
 import { WhatsappButton } from './components/whatsapp-button/whatsapp-button';
-import { SobreNosotros } from './components/sobre-nosotros/sobre-nosotros';
-import { Notario } from './components/notario/notario';
-import { Faq } from './components/faq/faq';
-import { Servicios } from './components/servicios/servicios';
-import { ContactoRedes } from './components/contacto-redes/contacto-redes';
-import { Inicio } from './components/inicio/inicio';
-import { Horarios } from './components/horarios/horarios';
-import { Pagos } from './components/pagos/pagos';
-import { Blog } from './components/blog/blog';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, Navbar, Footer, WhatsappButton
-  ],
+  imports: [PanelAccesibilidad, RouterOutlet, Navbar, Footer, Asistente, AvisoApp, WhatsappButton],
   templateUrl: './app.html',
-  styleUrl: './app.css'
+  styleUrl: './app.css',
 })
 export class App {
-  protected title = 'Notaria32';
+  constructor() {
+    // Deja libre la altura de la barra fija al saltar a una sección
+    inject(ViewportScroller).setOffset([0, 112]);
+  }
+
+  /** Con <base href="/">, un enlace "#contenido" recargaría el inicio; por eso se mueve el foco a mano. */
+  protected saltar(evento: Event, destino: HTMLElement): void {
+    evento.preventDefault();
+    destino.focus();
+  }
 }

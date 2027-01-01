@@ -29,7 +29,7 @@ Publica siempre con `npm run deploy`. Al compilar se genera el HTML de cada pág
 | Lista "Prepara tus documentos" | usa los documentos de `tramites.data.ts` |
 | Preguntas frecuentes | `src/app/data/preguntas.data.ts` |
 | Respuestas del asistente | `src/app/data/asistente.ts` (también usa las preguntas y los servicios) |
-| Imagen al compartir | `public/images/compartir.jpg` (1200 × 630) |
+| Imagen al compartir | `public/images/compartir-2027.jpg` (1200 × 630) |
 | Artículos del blog | `src/app/data/articulos.data.ts` |
 | Trámites destacados | `src/app/data/destacados.data.ts` (dibujos en `components/dibujo/dibujo.ts`) |
 | Colores, tipografía y botones | `src/styles.css` |

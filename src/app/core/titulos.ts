@@ -65,7 +65,7 @@ export class Titulos extends TitleStrategy {
         description: articulo.resumen,
         inLanguage: 'es-MX',
         mainEntityOfPage: url,
-        image: `${SITIO}/images/compartir.jpg`,
+        image: `${SITIO}/images/compartir-2027.jpg`,
         publisher: { '@id': `${SITIO}/#notaria` },
       });
     }

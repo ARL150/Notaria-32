@@ -46,7 +46,7 @@ export const routes: Routes = [
     path: '',
     pathMatch: 'full',
     component: Home,
-    data: { descripcion: 'Notaría Pública 32 en Aguascalientes: compraventas, testamentos, poderes, sociedades y certificaciones. Consulta horario, ubicación y contacto.' },
+    data: { descripcion: 'Testamentos, compraventas, poderes y sociedades en Aguascalientes. Escríbenos por WhatsApp o visítanos en Plaza Kristal.' },
   },
   {
     path: 'servicios',
